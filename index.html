@@ -3,39 +3,37 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-store">
 <title>Are you a human?</title>
 <meta name="robots" content="noindex">
 <style>
-  :root { --bg:#fdfcf9; --fg:#1a1a1a; --muted:#8a8a8a; --btn:#1a1a1a; --btnfg:#fff; --btn2:#e9e7e2; }
-  @media (prefers-color-scheme: dark) { :root { --bg:#121212; --fg:#f3f3f3; --btn:#f3f3f3; --btnfg:#121212; --btn2:#2a2a2a; } }
+  :root { --bg:#fdfcf9; --fg:#1a1a1a; --muted:#8a8a8a; --box:#1a1a1a; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#121212; --fg:#f3f3f3; --box:#f3f3f3; } }
   * { box-sizing:border-box; }
   html,body { height:100%; margin:0; }
   body { background:var(--bg); color:var(--fg); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
          display:flex; align-items:center; justify-content:center; padding:16px; text-align:center; }
-  h1 { font-size:clamp(2rem,8vw,4rem); font-weight:600; letter-spacing:-0.02em; margin:0 0 .8em; }
-  .row { display:flex; gap:14px; justify-content:center; }
-  button { font:inherit; font-size:1.15rem; font-weight:600; padding:14px 40px; border-radius:999px; border:0; cursor:pointer; min-width:120px; transition:transform .1s; }
-  button:active { transform:scale(.96); }
-  #yes { background:var(--btn); color:var(--btnfg); }
-  #no  { background:var(--btn2); color:var(--fg); }
-  #out { font-size:1.4rem; margin-top:1.2em; min-height:1.6em; }
-  .hidden { display:none; }
+  h1 { font-size:clamp(2rem,8vw,4rem); font-weight:600; letter-spacing:-0.02em; margin:0 0 .7em; }
+  .row { display:flex; gap:48px; justify-content:center; }
+  label { display:flex; align-items:center; gap:14px; font-size:1.6rem; font-weight:500; cursor:pointer; user-select:none; }
+  input[type=checkbox] { appearance:none; width:34px; height:34px; border:3px solid var(--box); border-radius:8px; margin:0; cursor:pointer; position:relative; background:transparent; }
+  input[type=checkbox]:checked::after { content:""; position:absolute; left:9px; top:2px; width:10px; height:19px; border:solid var(--box); border-width:0 4px 4px 0; transform:rotate(45deg); }
+  #out { font-size:1.4rem; margin-top:1.4em; min-height:1.6em; color:var(--muted); }
 </style>
 </head>
 <body>
   <main>
     <h1>Are you a human?</h1>
-    <div class="row" id="row">
-      <button id="yes">Yes</button>
-      <button id="no">No</button>
+    <div class="row">
+      <label><input type="checkbox" id="yes"> Yes</label>
+      <label><input type="checkbox" id="no"> No</label>
     </div>
     <p id="out"></p>
   </main>
 <script>
-  const out = document.getElementById('out'), row = document.getElementById('row');
-  function answer(t){ out.textContent = t; row.classList.add('hidden'); }
-  document.getElementById('yes').onclick = () => answer('Verified. Welcome, human 🙂');
-  document.getElementById('no').onclick  = () => answer('A robot? Interesting… 🤖');
+  const yes = document.getElementById('yes'), no = document.getElementById('no'), out = document.getElementById('out');
+  yes.onchange = () => { if (yes.checked) { no.checked = false; out.textContent = 'Verified. Welcome, human 🙂'; } else out.textContent = ''; };
+  no.onchange  = () => { if (no.checked)  { yes.checked = false; out.textContent = 'A robot? Interesting… 🤖'; } else out.textContent = ''; };
 </script>
 </body>
 </html>
